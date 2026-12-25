@@ -1,0 +1,19 @@
+{
+  "name": "tracelens-ai",
+  "private": true,
+  "scripts": {
+    "dev": "node prepare.mjs && next dev --webpack -H 127.0.0.1",
+    "build": "node prepare.mjs && next build --webpack",
+    "start": "next start -H 127.0.0.1"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/react": "^19",
+    "@types/node": "^24"
+  }
+}
