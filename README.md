@@ -17,3 +17,17 @@ SQLite works by default. Set DATABASE_URL to a dedicated PostgreSQL database to 
 Optional retrieval-augmented generation uses a running local Ollama instance at 127.0.0.1:11434. Set OLLAMA_MODEL to an installed model name before launching the API. The model receives the incident and retrieved note. Without a model, the UI labels the result as a runbook match. Tests mock generation.
 
 Use synthetic or redacted examples only. Results persist, and generated text could repeat input. This local demo has no user accounts, live production telemetry or automated remediation.
+
+## Project flow
+
+```mermaid
+flowchart TD
+  A[Error description in Next.js dashboard] --> B[FastAPI]
+  B --> C[Rank runbooks with TF-IDF]
+  C --> D{Relevant match?}
+  D -->|No| E[Return unclassified result]
+  D -->|Yes| F[Show runbook or generate explanation with local Ollama]
+  E --> G[(SQLite or PostgreSQL incident history)]
+  F --> G
+  G --> H[Dashboard results]
+```
